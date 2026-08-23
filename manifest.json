@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.salemsayed.omatender",
+  "name": "Omatender",
+  "version": "0.11.0",
+  "author": "Salem Sayed",
+  "license": "MIT",
+  "description": "A location-aware, status-aware controller for hiding and revealing Omarchy bar widgets.",
+  "kinds": [
+    "service",
+    "bar-widget"
+  ],
+  "keepLoaded": true,
+  "entryPoints": {
+    "service": "Service.qml",
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Omatender",
+    "description": "A controller for status-aware hidden bar widgets.",
+    "category": "Status",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "hiddenWidgets": "",
+      "revealSeconds": 8,
+      "animations": true,
+      "interactionMode": "Hover + click",
+      "widgetPolicies": "{}",
+      "watchProperties": ""
+    },
+    "schema": [
+      {
+        "key": "hiddenWidgets",
+        "type": "string",
+        "label": "Hidden widget ids (advanced)",
+        "defaultValue": "",
+        "description": "Right-click Omatender for the picker grid. This advanced field accepts comma-separated plugin ids."
+      },
+      {
+        "key": "revealSeconds",
+        "type": "integer",
+        "label": "Reveal duration (seconds)",
+        "min": 1,
+        "max": 300,
+        "step": 1,
+        "defaultValue": 8,
+        "description": "How long widgets remain visible after a status change or click reveal."
+      },
+      {
+        "key": "animations",
+        "type": "boolean",
+        "label": "Animations",
+        "defaultValue": true,
+        "description": "Animate widget reveal, conceal, and neighboring-widget reflow. Disable for reduced motion."
+      },
+      {
+        "key": "interactionMode",
+        "type": "enum",
+        "label": "Reveal interaction",
+        "options": ["Hover + click", "Hover only", "Click only", "Disabled"],
+        "defaultValue": "Hover + click",
+        "description": "Hover reveals until the pointer leaves. Click reveals for the configured reveal duration, then hides automatically."
+      },
+      {
+        "key": "widgetPolicies",
+        "type": "string",
+        "label": "Per-widget policies (advanced)",
+        "defaultValue": "{}",
+        "description": "Managed by the right-click picker: auto-reveal or only-when-asked, plus per-widget reveal durations."
+      },
+      {
+        "key": "watchProperties",
+        "type": "string",
+        "label": "Extra watched properties",
+        "defaultValue": "",
+        "description": "Optional advanced rules: widget.id=property|nested.property;other.id=property. These are added to automatic status detection."
+      }
+    ]
+  }
+}

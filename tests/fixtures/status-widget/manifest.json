@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.salemsayed.omatender-fixture",
+  "name": "Omatender Test Status",
+  "version": "1.0.0",
+  "author": "Omatender tests",
+  "description": "Deterministic visual-status widget for live Omatender acceptance tests.",
+  "kinds": ["bar-widget"],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Omatender Test Status",
+    "category": "Development",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
