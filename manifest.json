@@ -5,7 +5,7 @@
   "version": "0.11.0",
   "author": "Salem Sayed",
   "license": "MIT",
-  "description": "A location-aware, status-aware controller for hiding and revealing Omarchy bar widgets.",
+  "description": "Tuck bar widgets away behind one mark. They slide out when their status changes and fold back after a delay.",
   "kinds": [
     "service",
     "bar-widget"
@@ -17,7 +17,7 @@
   },
   "barWidget": {
     "displayName": "Omatender",
-    "description": "A controller for status-aware hidden bar widgets.",
+    "description": "Hides chosen bar widgets behind one mark and reveals them on status changes, hover, or click.",
     "category": "Status",
     "allowMultiple": false,
     "defaultSection": "right",
@@ -58,7 +58,12 @@
         "key": "interactionMode",
         "type": "enum",
         "label": "Reveal interaction",
-        "options": ["Hover + click", "Hover only", "Click only", "Disabled"],
+        "options": [
+          "Hover + click",
+          "Hover only",
+          "Click only",
+          "Disabled"
+        ],
         "defaultValue": "Hover + click",
         "description": "Hover reveals until the pointer leaves. Click reveals for the configured reveal duration, then hides automatically."
       },
