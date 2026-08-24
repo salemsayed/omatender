@@ -5,11 +5,10 @@ import qs.Ui
 import "Omatender.js" as Model
 
 // Omatender's bar presence: one optically-centered mark in the standard icon
-// slot. Collapsed it is three dots — "there is more here"; opened it splits
-// into a double chevron pointing the way the group folds back. It takes the
-// accent color while any managed widget is visible and dims when nothing is
-// managed yet. Left-click reveals, middle conceals, right-click opens the
-// picker.
+// slot. Collapsed it is three stacked dots — "there is more here"; opened it
+// splits into a double chevron pointing the way the group folds back. It
+// holds the bar foreground throughout and dims only when nothing is managed
+// yet. Left-click reveals, middle conceals, right-click opens the picker.
 BarWidget {
   id: root
 
@@ -24,6 +23,7 @@ BarWidget {
   readonly property bool expanded: service ? service.peeking : false
   readonly property int hiddenCount: service ? service.hiddenCount : 0
   readonly property int revealedCount: service ? service.revealedCount : 0
+  readonly property int revealedBeside: service ? service.groupedRevealedCount : 0
   readonly property int managedCount: service ? service.selectedIds.length : 0
   readonly property bool clickEnabled: service ? service.clickInteractionEnabled : false
   readonly property bool hoverEnabled: service ? service.hoverInteractionEnabled : false
@@ -41,7 +41,10 @@ BarWidget {
     }
     if (managedCount === 0) return "Omatender · right-click to choose widgets to hide"
     var summary = hiddenCount + " hidden"
-    if (revealedCount > 0) summary += " · " + revealedCount + " visible"
+    if (revealedBeside > 0) summary += " · " + revealedBeside + " visible"
+    // The colour cannot report an in-place reveal, so the tooltip must.
+    var elsewhere = revealedCount - revealedBeside
+    if (elsewhere > 0) summary += " · " + elsewhere + " showing in place"
     var hints = []
     if (clickEnabled) hints.push("click reveals")
     if (hoverEnabled) hints.push("hover peeks")
@@ -228,19 +231,29 @@ BarWidget {
     anchors.fill: parent
     bar: root.bar
     tooltipText: root.tooltipText
-    active: root.dragOver || root.revealedCount > 0
+    // No accent for reveals, only for a pending drop. A reveal is already
+    // reported by the widget itself appearing; painting the mark for it
+    // means a mark that changes colour on its own several times a minute,
+    // and for an in-place reveal in another bar section there is nothing
+    // beside the mark to connect the colour to. The tooltip carries the
+    // count instead.
+    active: root.dragOver
     activeColor: Color.accent
     dimmed: !root.dragActive && root.service !== null && root.managedCount === 0
 
     // A left chevron read as "back". Three dots read as "there is more here",
     // which is what a collapsed group actually is — and they split into a
-    // double chevron the moment you deliberately open the group.
+    // double chevron the moment you deliberately open the group. The dots run
+    // across the bar rather than along it: widgets that draw status dots draw
+    // them along the bar axis (omaherd's herd strip, for one), and a mark
+    // sitting a few slots away in the same shape and size reads as one more
+    // of their dots. Perpendicular, it never can.
     //
     // Deliberately is the operative word: a busy bar has some widget popping
     // out for its eight seconds most of the time, so keying this off
     // revealedCount would leave the mark permanently open and the dots would
-    // be a state nobody ever sees. An automatic reveal is already reported by
-    // the accent color; the chevron is reserved for hover, click, and drag.
+    // be a state nobody ever sees. An automatic reveal reports itself by the
+    // widget appearing; the chevron is reserved for hover, click, and drag.
     readonly property bool opening: root.dragOver || root.expanded || root.manuallyRevealed
 
     iconComponent: Item {
@@ -249,7 +262,9 @@ BarWidget {
       Row {
         anchors.centerIn: parent
         spacing: Style.space(3)
-        rotation: root.vertical ? 90 : 0
+        // Kebab in a horizontal bar, ellipsis in a vertical one — the axis
+        // status dots are never on.
+        rotation: root.vertical ? 0 : 90
         opacity: button.opening ? 0 : 1
         visible: opacity > 0
 

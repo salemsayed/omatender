@@ -24,6 +24,13 @@ Item {
   property bool reconcilingLayout: false
   property int hiddenCount: 0
   property int revealedCount: 0
+  // Of the revealed, the ones that actually come out beside the mark. A
+  // widget whose home is another bar section reveals in place instead: it is
+  // genuinely on show, but somewhere else entirely on the bar. The two are
+  // worth telling apart, because "2 visible" next to a mark with nothing
+  // beside it is what a stuck Omatender looks like. The tooltip reports them
+  // separately.
+  property int groupedRevealedCount: 0
   property int revision: 0
 
   readonly property var selectedIds: Model.parseWidgetIds(settings.hiddenWidgets)
@@ -170,6 +177,7 @@ Item {
       return JSON.stringify({
         hidden: root.hiddenCount,
         revealed: root.revealedCount,
+        revealedBeside: root.groupedRevealedCount,
         expanded: root.peeking,
         pickerOpen: root.pickerOpen(),
         lastDropAction: root.lastDropAction,
@@ -478,6 +486,7 @@ Item {
       peeking: peeking,
       hiddenCount: hiddenCount,
       revealedCount: revealedCount,
+      groupedRevealedCount: groupedRevealedCount,
       animationsEnabled: animationsEnabled,
       graceRemainingMs: Math.max(0, rebuildGraceUntil - Date.now()),
       selectedIds: selectedIds,
@@ -673,6 +682,7 @@ Item {
     var nextStates = {}
     var hidden = 0
     var revealed = 0
+    var groupedRevealed = 0
     var placements = Model.selectionPlacements(shell ? shell.shellConfig : null, ids, Model.controllerId)
     var hoveredSet = {}
     var localHover = controllerHoverActive
@@ -735,8 +745,10 @@ Item {
         ? j * 28
         : (!shown ? (ids.length - j - 1) * 18 : 0)
       showId(id, shown, stagger, statusTriggered && policy.mode === "automatic")
-      if (shown) revealed++
-      else hidden++
+      if (shown) {
+        revealed++
+        if (local) groupedRevealed++
+      } else hidden++
       nextStates[id] = state
     }
 
@@ -750,6 +762,7 @@ Item {
     managedIds = ids.slice()
     hiddenCount = hidden
     revealedCount = revealed
+    groupedRevealedCount = groupedRevealed
     revision++
   }
 

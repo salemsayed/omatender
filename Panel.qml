@@ -644,6 +644,9 @@ Panel {
             Row {
               anchors.centerIn: parent
               spacing: Style.space(4)
+              // Stacked, like the mark on the bar — the hero has to be
+              // recognisable as the thing the user is looking at up there.
+              rotation: 90
               opacity: root.liveRevealing ? 0 : (root.liveManaged > 0 ? 1 : 0.4)
               visible: opacity > 0
 
@@ -657,7 +660,7 @@ Panel {
                   width: Style.space(5)
                   height: width
                   radius: width / 2
-                  color: root.liveRevealed > 0 ? Color.accent : root.foreground
+                  color: root.foreground
                 }
               }
             }
@@ -665,7 +668,7 @@ Panel {
             Text {
               anchors.centerIn: parent
               text: "\uf053\uf053"
-              color: root.liveRevealed > 0 ? Color.accent : root.foreground
+              color: root.foreground
               font.family: root.fontFamily
               font.pixelSize: Style.font.heading
               font.letterSpacing: -Style.spaceReal(3)

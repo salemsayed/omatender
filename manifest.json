@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "io.github.salemsayed.omatender",
   "name": "Omatender",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "author": "Salem Sayed",
   "license": "MIT",
   "description": "Tuck bar widgets away behind one mark. They slide out when their status changes and fold back after a delay.",

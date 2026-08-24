@@ -24,13 +24,16 @@ see everything.
 
 <img src="assets/picker.png" alt="The Omatender picker: every bar widget as a tile, tucked ones filled, with a per-widget inspector below" width="470">
 
-<img src="assets/bar-mark.png" alt="Omatender's mark on the bar: three dots" width="410">
+<img src="assets/bar-mark.png" alt="Omatender's mark on the bar: three stacked dots" width="410">
 
 ## Highlights
 
-- **One mark, any number of widgets.** Three dots on the bar stand in for
-  everything you tucked away. They turn into a double chevron while the group
-  is open and take the accent color while anything is showing.
+- **One mark, any number of widgets.** Three stacked dots on the bar stand in
+  for everything you tucked away. They turn into a double chevron while the
+  group is open, and hold one color the rest of the time — a reveal announces
+  itself by the widget appearing, not by the mark changing under you. The
+  stack runs across the bar, not along it, so the mark never reads as another
+  widget's row of status dots.
 - **Widgets reveal themselves when it matters.** A tucked widget slides out on
   its own when its status changes — a new tray icon, a sync that needs
   attention, a count that moved — and folds back after a delay you choose.
