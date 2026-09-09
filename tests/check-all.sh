@@ -10,3 +10,6 @@ node tests/marks.test.js
 node tests/stress.test.js
 bash tests/check-qml.sh
 omarchy plugin validate .
+
+python3 -B tests/PrivateService.test.py
+python3 -B tests/FullBar.test.py

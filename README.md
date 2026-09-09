@@ -2,7 +2,7 @@
 
 Tuck bar widgets away. They come back when something changes.
 
-Omatender is a Bartender-style controller for the Omarchy bar. Pick the widgets
+Omatender is a Bartender-style replacement bar built on Omarchy’s packaged bar component. Pick the widgets
 you do not need to see all the time; Omatender hides them behind one small
 mark, keeps them running, slides one out when its status changes, and folds it
 away again after a few seconds. Hover or click the mark whenever you want to
@@ -52,14 +52,15 @@ see everything.
 
 ## Requirements
 
-- Omarchy 4 (Quattro) with the standard `omarchy-shell` bar.
+- Omarchy 4.0.3 or newer. Omatender owns the bar it manages and uses the scoped full-bar API.
 - Nothing else. Omatender is pure QML; it bundles no binaries, installs no
   packages, and makes no network requests.
 
 ## Install
 
 ```bash
-omarchy plugin add https://github.com/salemsayed/omatender.git --enable --yes
+omarchy plugin add https://github.com/salemsayed/omatender.git --yes
+omarchy bar use io.github.salemsayed.omatender
 ```
 
 The mark appears in the right section of the bar. Right-click it to choose
@@ -213,3 +214,24 @@ bash tests/check-all.sh
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## Omarchy 4.0.3 migration
+
+This version owns a bar instance derived from the installed Omarchy bar. It does
+not edit packaged files or traverse the host shell’s private objects. Existing
+bar layout, widget selections, policies and saved origins are reused. Switch
+back with `omarchy bar use omarchy.bar`; Restore and Disable also restores the
+layout and selects the stock bar.
+
+The controller’s local adapter contains only the bar snapshot, its own bar
+instance and the public widget catalogue. Configuration writes go through the
+scoped full-bar mutation callback. Other widgets continue receiving their own
+restricted entry facades.
+
+Service-backed widgets must share their own service with their own view; custom
+bars cannot obtain arbitrary host services. This workstation’s Blink, OmaThndr,
+and Omapager have a small `PrivateService.js` handoff for that purpose. The host
+still owns one instance of each background service. The reference handoff is in
+`compat/PrivateService.js`; each adopting plugin uses its own copy/URL so service
+state is never shared between unrelated plugins. Authentication services are
+never part of this handoff.

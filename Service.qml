@@ -66,7 +66,7 @@ Item {
     } catch (error) { signature = "" }
     if (layoutSignature === "") rebuildGraceUntil = Date.now() + startupGraceMs
     else if (signature !== layoutSignature) rebuildGraceUntil = Date.now() + rebuildGraceMs
-    layoutSignature = signature
+    layoutSignature = String(signature || "")
   }
   readonly property string interactionMode: {
     var configured = String(settings.interactionMode || "")

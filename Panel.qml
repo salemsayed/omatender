@@ -33,6 +33,7 @@ Panel {
   property var hostWidget: null
   readonly property var barIdentity: hostWidget || root
   readonly property var service: hostWidget && hostWidget.service ? hostWidget.service : null
+  readonly property var controlShell: service && service.shell ? service.shell : (bar ? bar.shell : null)
 
   // ---- draft state -------------------------------------------------------
   property var availableWidgets: []
@@ -71,7 +72,7 @@ Panel {
   // The projected bar — what the bar will look like once this draft is applied.
   // It has to be a binding rather than a rebuilt snapshot: every toggle must
   // move the tile on the map immediately, long before anything is committed.
-  readonly property var shellConfig: bar && bar.shell ? bar.shell.shellConfig : ({})
+  readonly property var shellConfig: controlShell ? controlShell.shellConfig : ({})
   readonly property var barMap: Model.barMapModel(shellConfig, manifests(), selectedIds, moduleName)
 
   // Tile order is decided once, when the picker opens, and then held still for
@@ -241,12 +242,12 @@ Panel {
 
   // ---- model helpers -----------------------------------------------------
   function manifests() {
-    return bar && bar.shell && bar.shell.pluginRegistry
-      ? bar.shell.pluginRegistry.installedPlugins : ({})
+    return controlShell && controlShell.pluginRegistry
+      ? controlShell.pluginRegistry.installedPlugins : ({})
   }
 
   function rebuildOptions() {
-    var config = bar && bar.shell ? bar.shell.shellConfig : ({})
+    var config = controlShell ? controlShell.shellConfig : ({})
     availableWidgets = Model.barWidgetOptions(config, manifests(), selectedIds)
   }
 
@@ -257,7 +258,7 @@ Panel {
   // leaving its `settings` one step behind. The config is never behind; the
   // service reads its selection from the same place.
   function currentSettings() {
-    var config = bar && bar.shell ? bar.shell.shellConfig : null
+    var config = controlShell ? controlShell.shellConfig : null
     var entry = config ? Model.controllerEntryFor(config, moduleName) : null
     return entry || settings || ({})
   }
@@ -472,7 +473,7 @@ Panel {
 
   // ---- persistence -------------------------------------------------------
   function saveSelection() {
-    if (!bar || !bar.shell || typeof bar.shell.mutateShellConfig !== "function") {
+    if (!controlShell || typeof controlShell.mutateShellConfig !== "function") {
       saveError = "Could not reach Omarchy's bar settings"
       return false
     }
@@ -483,7 +484,7 @@ Panel {
     // A structural layout update rebuilds bar slots, so dismiss the popup
     // before committing instead of leaving its anchor in a dying positioner.
     controller.hide()
-    bar.shell.mutateShellConfig(function(config) {
+    controlShell.mutateShellConfig(function(config) {
       result = Model.applySelectionLayout(config, selectedIds, moduleName)
       if (result && !result.error)
         result = Model.setControllerSettings(config, {
@@ -526,15 +527,17 @@ Panel {
       confirmDialog.selectedIndex = 0
       return false
     }
-    if (!bar || !bar.shell || typeof bar.shell.mutateShellConfig !== "function") {
+    if (!controlShell || typeof controlShell.mutateShellConfig !== "function") {
       saveError = "Could not reach Omarchy's bar settings"
       return false
     }
     var result = null
     controller.hide()
-    bar.shell.mutateShellConfig(function(config) {
+    controlShell.mutateShellConfig(function(config) {
       result = Model.restoreAndRemove(config, moduleName)
     })
+    if (result && !result.error && typeof controlShell.useDefaultBar === "function")
+      controlShell.useDefaultBar()
     return result && !result.error
   }
 

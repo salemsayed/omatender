@@ -13,13 +13,16 @@ BarWidget {
   id: root
 
   moduleName: "io.github.salemsayed.omatender"
+  property var controllerService: null
+  property var controllerBar: null
+  readonly property var dragBar: controllerBar || bar
   property var registeredService: null
   property string dragSourceId: ""
   property bool dragSourceSelected: false
   property var dragOrigin: null
   property bool dragOver: false
-  readonly property var service: bar && bar.shell && typeof bar.shell.serviceFor === "function"
-    ? bar.shell.serviceFor(moduleName) : null
+  readonly property var service: controllerService || ((bar && bar.shell && typeof bar.shell.serviceFor === "function")
+    ? bar.shell.serviceFor(moduleName) : null)
   readonly property bool expanded: service ? service.peeking : false
   readonly property int hiddenCount: service ? service.hiddenCount : 0
   readonly property int revealedCount: service ? service.revealedCount : 0
@@ -67,17 +70,17 @@ BarWidget {
   function dragEligible(slot) {
     if (!slot || !bar || String(slot.moduleName || "") === moduleName) return false
     var win = root.QsWindow && root.QsWindow.window ? root.QsWindow.window : null
-    if (!win || !bar.barDragWindow) return false
+    if (!win || !dragBar.barDragWindow) return false
     // QML can expose distinct wrapper objects for the same native window on
     // secondary monitors. Prefer the bar's screen-aware comparison instead of
     // relying solely on JavaScript object identity.
-    return typeof bar.sameWindow === "function"
-      ? bar.sameWindow(bar.barDragWindow, win)
-      : bar.barDragWindow === win
+    return typeof dragBar.sameWindow === "function"
+      ? dragBar.sameWindow(dragBar.barDragWindow, win)
+      : dragBar.barDragWindow === win
   }
 
   function updateDragOver() {
-    if (!dragEligible(bar ? bar.barDragSource : null)) {
+    if (!dragEligible(bar ? dragBar.barDragSource : null)) {
       dragOver = false
       return
     }
@@ -86,7 +89,7 @@ BarWidget {
     catch (error) { dragOver = false; return }
     var padding = Style.space(5)
     dragOver = Model.pointInsideRect(
-      bar.barDragSceneX, bar.barDragSceneY,
+      dragBar.barDragSceneX, dragBar.barDragSceneY,
       origin.x, origin.y, root.width, root.height, padding
     )
   }
@@ -175,14 +178,14 @@ BarWidget {
   onDragActiveChanged: if (dragActive && service) service.setHoverReveal(root, false)
 
   Connections {
-    target: root.bar
+    target: root.dragBar
     ignoreUnknownSignals: true
 
     function onBarDragSourceChanged() {
-      var source = root.bar ? root.bar.barDragSource : null
+      var source = root.bar ? root.dragBar.barDragSource : null
       if (source) root.beginTrackedDrag(source)
       else if (root.dragSourceId)
-        root.finishTrackedDrag(root.bar ? root.bar.barDragTarget : null)
+        root.finishTrackedDrag(root.bar ? root.dragBar.barDragTarget : null)
     }
 
     function onBarDragSceneXChanged() { root.updateDragOver() }
