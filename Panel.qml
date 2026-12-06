@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Omatender.js" as Model
 
@@ -51,8 +52,8 @@ Panel {
   property bool cursorActive: false
   property int cursorIndex: -1
 
-  readonly property color foreground: bar ? bar.foreground : Color.foreground
-  readonly property color surface: Color.popups.background
+  readonly property color foreground: bar ? bar.foreground : Commons.Color.foreground
+  readonly property color surface: Commons.Color.popups.background
   // Qt.darker() raises contrast on a light ground, so deriving the quiet text
   // colors that way made captions *darker* than the labels above them on every
   // light theme. Fading toward the panel's own background instead reads as
@@ -66,7 +67,7 @@ Panel {
   }
   readonly property color dim: towardSurface(0.34)
   readonly property color faint: towardSurface(0.55)
-  readonly property color urgent: bar ? bar.urgent : Color.urgent
+  readonly property color urgent: bar ? bar.urgent : Commons.Color.urgent
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
 
   // The projected bar — what the bar will look like once this draft is applied.
@@ -707,7 +708,7 @@ Panel {
           width: parent.width
           items: root.gridItems
           foreground: root.foreground
-          accent: Color.accent
+          accent: Commons.Color.accent
           dim: root.dim
           faint: root.faint
           surface: root.surface
@@ -731,7 +732,7 @@ Panel {
           height: implicitHeight
 
           Behavior on height { NumberAnimation { duration: 130; easing.type: Easing.OutCubic } }
-          color: Style.normalFillFor(root.foreground, Color.accent)
+          color: Style.normalFillFor(root.foreground, Commons.Color.accent)
           border.width: 0
           radius: Style.cornerRadius
 
@@ -771,7 +772,7 @@ Panel {
                 anchors.right: parent.right
                 anchors.verticalCenter: parent.verticalCenter
                 text: root.inspectState
-                color: root.inspectLive ? Color.accent : root.dim
+                color: root.inspectLive ? Commons.Color.accent : root.dim
                 font.family: root.fontFamily
                 font.pixelSize: Style.font.caption
                 elide: Text.ElideRight
@@ -1031,7 +1032,7 @@ Panel {
               iconText: root.dirty ? "\u{F012C}" : ""
               foreground: root.foreground
               fontFamily: root.fontFamily
-              accent: Color.accent
+              accent: Commons.Color.accent
               selected: root.dirty
               bordered: true
               focusable: true

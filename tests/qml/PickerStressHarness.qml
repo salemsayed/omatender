@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 
 ShellRoot {
   property var originalOrders: ({})
@@ -20,10 +21,10 @@ ShellRoot {
   QtObject {
     id: fakeBar
     property var shell: fakeShell
-    property color foreground: Color.foreground
-    property color barForeground: Color.foreground
-    property color background: Color.background
-    property color urgent: Color.urgent
+    property color foreground: Commons.Color.foreground
+    property color barForeground: Commons.Color.foreground
+    property color background: Commons.Color.background
+    property color urgent: Commons.Color.urgent
     property string fontFamily: "monospace"
     property string position: "top"
     property int barSize: 26

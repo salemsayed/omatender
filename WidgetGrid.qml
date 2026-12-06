@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // Every bar widget as an icon tile. Membership is a fill rather than a switch:
@@ -15,12 +16,12 @@ Item {
   id: root
 
   property var items: []
-  property color foreground: Color.foreground
-  property color accent: Color.accent
+  property color foreground: Commons.Color.foreground
+  property color accent: Commons.Color.accent
   property color dim: foreground
   property color faint: foreground
   // The ground the grid sits on; the scroll fades dissolve into it.
-  property color surface: Color.popups.background
+  property color surface: Commons.Color.popups.background
   property string fontFamily: Style.font.family
   property string cursorId: ""
   property string inspectId: ""

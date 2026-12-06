@@ -35,7 +35,7 @@ ShellRoot {
     property int revision: 0
     property var widgets: ({
       "test.counter": { component: counterComponent, metadata: { displayName: "Counter", firstParty: false } },
-      "io.github.salemsayed.omatender": { component: markerComponent, metadata: { displayName: "Omatender", firstParty: false } }
+      "io.github.salemsayed.omatender": { component: null, metadata: { displayName: "Omatender", firstParty: false } }
     })
     function metadataFor(id) { return widgets[id] ? widgets[id].metadata : null }
   }
@@ -49,7 +49,6 @@ ShellRoot {
       implicitWidth: 28; implicitHeight: 26
     }
   }
-  Component { id: markerComponent; BarWidget {} }
   Bar { id: tender; barWidgetRegistry: registry; barConfig: facade.barConfig; shell: facade }
   IpcHandler {
     target: "fixture"

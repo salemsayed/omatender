@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 BarWidget {
@@ -36,7 +37,7 @@ BarWidget {
     text: root.currentGlyph + "  " + root.currentLabel
     fontSize: Style.font.caption
     active: root.statusIndex === 2
-    activeColor: root.bar ? root.bar.urgent : Color.urgent
+    activeColor: root.bar ? root.bar.urgent : Commons.Color.urgent
     tooltipText: "Omatender generic visual-state test: " + root.currentLabel
     interactive: false
   }

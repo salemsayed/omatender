@@ -9,6 +9,42 @@ Stock.Bar {
   id: root
 
   readonly property var controller: controllerService
+  property var hostWidgetRegistry: null
+
+  // Omarchy 4.6 registers the selected bar option but doesn't compile a
+  // widget with the same id. Supply our own marker and forward other widgets.
+  QtObject {
+    id: widgetRegistry
+    readonly property var widgets: {
+      var hostWidgets = root.hostWidgetRegistry ? root.hostWidgetRegistry.widgets : ({})
+      var widgets = Object.assign({}, hostWidgets)
+      var marker = hostWidgets[Model.controllerId]
+      widgets[Model.controllerId] = {
+        component: markerComponent,
+        metadata: marker ? marker.metadata : ({ displayName: "Omatender", firstParty: false })
+      }
+      return widgets
+    }
+    function metadataFor(id) {
+      var widget = widgets[id]
+      return widget ? widget.metadata : null
+    }
+  }
+
+  onBarWidgetRegistryChanged: {
+    if (barWidgetRegistry === widgetRegistry) return
+    hostWidgetRegistry = barWidgetRegistry
+    barWidgetRegistry = widgetRegistry
+  }
+
+  Component {
+    id: markerComponent
+    BarWidget {
+      controllerService: root.controller
+      controllerBar: root
+    }
+  }
+
   readonly property var widgetManifests: {
     var out = ({})
     var widgets = barWidgetRegistry ? barWidgetRegistry.widgets : ({})
@@ -40,18 +76,4 @@ Stock.Bar {
     readonly property var installedPlugins: root.widgetManifests
   }
   Service { id: controllerService; shell: controllerApi }
-
-  function attachController() {
-    for (var i = 0; i < moduleSlots.length; i++) {
-      var slot = moduleSlots[i]
-      if (!slot || slot.moduleName !== Model.controllerId || !slot.activeItem) continue
-      var widget = slot.activeItem
-      widget.controllerService = controllerService
-      widget.controllerBar = root
-    }
-  }
-
-  // Slots finish their asynchronous component loads after registration.
-  // This only attaches our own marker; it never reads another service object.
-  Timer { interval: 100; running: true; repeat: true; onTriggered: root.attachController() }
 }

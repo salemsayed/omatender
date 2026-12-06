@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Omatender.js" as Model
 
@@ -209,8 +210,8 @@ BarWidget {
     z: 20
     visible: root.dragOver
     radius: Math.min(Style.cornerRadius, Math.min(width, height) / 2)
-    color: Qt.rgba(Color.accent.r, Color.accent.g, Color.accent.b, 0.16)
-    border.color: Color.accent
+    color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.16)
+    border.color: Commons.Color.accent
     border.width: 1
   }
 
@@ -220,7 +221,7 @@ BarWidget {
   Rectangle {
     z: 22
     visible: root.dragOver
-    color: Color.accent
+    color: Commons.Color.accent
     radius: 1
     width: root.vertical ? Math.max(2, root.width - Style.space(8)) : 2
     height: root.vertical ? 2 : Math.max(2, root.height - Style.space(8))
@@ -241,7 +242,7 @@ BarWidget {
     // beside the mark to connect the colour to. The tooltip carries the
     // count instead.
     active: root.dragOver
-    activeColor: Color.accent
+    activeColor: Commons.Color.accent
     dimmed: !root.dragActive && root.service !== null && root.managedCount === 0
 
     // A left chevron read as "back". Three dots read as "there is more here",

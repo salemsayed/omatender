@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import "Omatender.js" as Model
 
 // The service reconciles the remembered layout on startup and on every shell
@@ -66,7 +67,7 @@ ShellRoot {
   QtObject {
     id: fakeBar
     property var shell: fakeShell
-    property color foreground: Color.foreground
+    property color foreground: Commons.Color.foreground
     property string fontFamily: "monospace"
     property bool vertical: false
   }
